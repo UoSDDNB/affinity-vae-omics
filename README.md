@@ -296,25 +296,7 @@ Options:
 Note that setting `-g/--gamma` to `0` and `-pd/--pose_dims` to `0` will run a
 vanilla beta-VAE.
 
-### Quickstart
-
-#### Configuring from the command line
-
-You can run on example data with the following command:
-
-```
-python run.py -d data/subtomo_files --split 20 --epochs 10 -ba 128 -lr 0.001 -de 4 -ch 64 -ld 8 -pd 3 --beta 1 --gamma 2 --limit 1000 --freq_all 5 --vis_all --dynamic
-```
-
-where the **subtomo_files** is a directory with a number of `.mcr` proteine
-image files named with the protein keyword such as
-(`1BXN_m0_156_Th0.mrc`,`5MRC_m8_1347_Th0.mrc`, etc). The **subtomo_files**
-directory should also have be a `classes.csv` file with a list of the protein
-names and keywords to be considered (`1BXN`, `5MRC`, etc.) and a
-`affinity_scores.csv` matrix with the initial values for the proteins named in
-the `classes.csv`.
-
-#### Reading scRNA-seq data from AnnData
+### Quickstart: Reading scRNA-seq data from AnnData
 
 For scRNA-seq data stored as an [AnnData](https://anndata.readthedocs.io/)
 `.h5ad` file, pass the file with `--datafile` and set `--datatype h5ad`:
@@ -333,10 +315,7 @@ python run.py \
   --pose_dims 0 \
   --model c \
   --beta 1 \
-  --gamma 0 \
-  --freq_all 5 \
-  --vis_all \
-  --dynamic
+  --gamma 0
 ```
 
 The reader uses rows of `adata.X` as cell expression profiles and reads class
