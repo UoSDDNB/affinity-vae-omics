@@ -47,7 +47,9 @@ class AffinityConfig(BaseModel):
     datapath: DirectoryPath = Field(None
         , description="Path to data directory"
     )
-    datatype: str = Field('mrc', pattern='^npy|mrc$', description="Data type")
+    datatype: str = Field(
+        'mrc', pattern='^(npy|mrc|h5ad)$', description="Data type"
+    )
     
     cell_type_column_name: str = Field(
         "celltype_level_1", description="The col name in metadata that contains the cell-type info"

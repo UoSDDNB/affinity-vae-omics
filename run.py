@@ -43,7 +43,7 @@ from avae.train import train
     "-dtype",
     type=str,
     default=None,
-    help="Type of the data: mrc, npy",
+    help="Type of the data: mrc, npy, h5ad",
 )
 @click.option(
     "--debug",

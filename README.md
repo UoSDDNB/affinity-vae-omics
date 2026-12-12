@@ -97,7 +97,7 @@ Options:
                                   directory of .npy files.
   -bkd, --backed                  Load h5ad file in backed
                                   mode.
-  -dtype, --datatype TEXT         Type of the data: mrc, npy
+  -dtype, --datatype TEXT         Type of the data: mrc, npy, h5ad
   -dbg, --debug                   Run in debug mode.
   -res, --restart                 Is the calculation restarting
                                   from a checkpoint.
@@ -309,11 +309,47 @@ names and keywords to be considered (`1BXN`, `5MRC`, etc.) and a
 `affinity_scores.csv` matrix with the initial values for the proteins named in
 the `classes.csv`.
 
-Alternatively, for omics data in `.h5ad` format, you can run:
+#### Reading scRNA-seq data from AnnData
+
+For scRNA-seq data stored as an [AnnData](https://anndata.readthedocs.io/)
+`.h5ad` file, pass the file with `--datafile` and set `--datatype h5ad`:
 
 ```bash
-python affinity-vae/run.py -d data/cells.h5ad -dtype h5ad --split 20 --epochs 10 -ba 128 -lr 0.001 -de 4 -ch 64 -ld 8 -pd 3 --beta 1 --gamma 2 --limit 1000 --freq_all 5 --vis_all --dynamic
+python run.py \
+  --datafile data/cells.h5ad \
+  --datatype h5ad \
+  --split 20 \
+  --epochs 10 \
+  --batch 128 \
+  --learning 0.001 \
+  --depth 4 \
+  --channels 64 \
+  --latent_dims 8 \
+  --pose_dims 0 \
+  --model c \
+  --beta 1 \
+  --gamma 0 \
+  --freq_all 5 \
+  --vis_all \
+  --dynamic
 ```
+
+The reader uses rows of `adata.X` as cell expression profiles and reads class
+labels from `adata.obs["celltype_level_1"]`. If the labels are stored in a
+different `obs` column, set it with
+`--cell_type_column_name <column-name>`.
+
+For datasets that are too large to load fully into memory, add `--backed`:
+
+```bash
+python run.py --datafile data/cells.h5ad --datatype h5ad \
+  --backed --cell_type_column_name celltype
+```
+
+Backed mode opens the `.h5ad` expression matrix read-only and loads rows as they
+are requested. It can reduce memory use, but may be slower than loading the file
+into memory. The flag is available for training and evaluation and can also be
+set as `backed: true` in a YAML config file.
 
 ### Synthetic Cell Generation
 
@@ -366,6 +402,15 @@ you can run the following command:
 
 ```
 python affinity-vae/run.py --config_file affinity-vae/configs/avae-test-config.yml --epochs 10 --affinity /path/to/different_affinity.csv
+```
+
+For `.h5ad` input, a minimal data section is:
+
+```yaml
+datafile: data/cells.h5ad
+datatype: h5ad
+cell_type_column_name: celltype_level_1
+backed: true  # optional; use false to load the file into memory
 ```
 
 this will rewrite the values for the epochs and affinity path in the config
