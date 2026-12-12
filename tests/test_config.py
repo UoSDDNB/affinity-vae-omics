@@ -88,6 +88,11 @@ class ConfigTest(unittest.TestCase):
             data_local_data_only["vis_all"], self.default_model.vis_all
         )
 
+    def test_validate_h5ad_datatype(self):
+        config = AffinityConfig(datatype="h5ad")
+
+        self.assertEqual(config.datatype, "h5ad")
+
     def test_validate_config_fail(self):
 
         with self.assertRaises(ValueError):
