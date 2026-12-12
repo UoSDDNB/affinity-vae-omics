@@ -1,11 +1,16 @@
 [![Black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-[![Tests](https://github.com/alan-turing-institute/affinity-vae/actions/workflows/tests.yml/badge.svg)](https://github.com/alan-turing-institute/affinity-vae/actions/workflows/tests.yml)
+[![Tests](https://github.com/UoSDDNB/affinity-vae-omics/actions/workflows/tests.yml/badge.svg)](https://github.com/UoSDDNB/affinity-vae-omics/actions/workflows/tests.yml)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)](https://github.com/pre-commit/pre-commit)
 
 > Note: This a development version of the code. The code in the `main` branch is
 > a more stable version of the code.
 
-# Affinity-VAE
+# Affinity-VAE Omics
+
+This fork adapts Affinity-VAE for one-dimensional single-cell RNA-sequencing
+profiles. It reads cells directly from AnnData `.h5ad` files, supports
+memory-efficient backed loading, and can generate synthetic cells in `.h5ad`
+format.
 
 **Affinity-VAE for disentanglement, clustering and classification of objects in
 multidimensional image data**  
@@ -66,8 +71,8 @@ module load torchvision/0.15.2-foss-2022a-CUDA-11.7.0
 python -m venv pyenv_affinity
 source pyenv_affinity/bin/activate
 
-git clone https://github.com/alan-turing-institute/affinity-vae.git
-cd  affinity-vae/
+git clone https://github.com/UoSDDNB/affinity-vae-omics.git
+cd affinity-vae-omics/
 python -m pip install -e ."[baskerville]"
 ```
 
@@ -298,7 +303,7 @@ vanilla beta-VAE.
 You can run on example data with the following command:
 
 ```
-python affinity-vae/run.py -d data/subtomo_files --split 20 --epochs 10 -ba 128 -lr 0.001 -de 4 -ch 64 -ld 8 -pd 3 --beta 1 --gamma 2 --limit 1000 --freq_all 5 --vis_all --dynamic
+python run.py -d data/subtomo_files --split 20 --epochs 10 -ba 128 -lr 0.001 -de 4 -ch 64 -ld 8 -pd 3 --beta 1 --gamma 2 --limit 1000 --freq_all 5 --vis_all --dynamic
 ```
 
 where the **subtomo_files** is a directory with a number of `.mcr` proteine
@@ -394,14 +399,14 @@ example with default values on `configs/avae-test-config.yml`). For example, you
 can run the following command:
 
 ```
-python affinity-vae/run.py --config_file affinity-vae/configs/avae-test-config.yml
+python run.py --config_file configs/avae-test-config.yml
 ```
 
 You can also use a mix of config file and command line arguments. For example,
 you can run the following command:
 
 ```
-python affinity-vae/run.py --config_file affinity-vae/configs/avae-test-config.yml --epochs 10 --affinity /path/to/different_affinity.csv
+python run.py --config_file configs/avae-test-config.yml --epochs 10 --affinity /path/to/different_affinity.csv
 ```
 
 For `.h5ad` input, a minimal data section is:
